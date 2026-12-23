@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Next Word Predictor — LSTM</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="header">
+      <div class="badge">Deep Learning • LSTM</div>
+      <h1>Next Word Predictor</h1>
+      <p class="subtitle">Type a starting phrase and let the trained LSTM model predict the next word with confidence scores or generate a complete sentence.</p>
+    </header>
+
+    <main class="card">
+      <label for="seedInput" class="input-label">Starting Phrase</label>
+      <textarea
+        id="seedInput"
+        rows="2"
+        placeholder="e.g. the meaning of life"
+      >the meaning of life</textarea>
+
+      <div class="chips-row">
+        <span class="chip-label">Try:</span>
+        <button class="chip" data-text="the meaning of life">the meaning of life</button>
+        <button class="chip" data-text="life is">life is</button>
+        <button class="chip" data-text="love is the">love is the</button>
+        <button class="chip" data-text="never give up">never give up</button>
+      </div>
+
+      <div class="controls">
+        <div class="slider-group">
+          <label for="wordCount">Words to generate: <strong id="wordCountVal">8</strong></label>
+          <input type="range" id="wordCount" min="1" max="20" value="8" />
+        </div>
+        <div class="btn-group">
+          <button id="predictBtn" class="btn btn-secondary">Predict Next Word</button>
+          <button id="generateBtn" class="btn btn-primary">Generate Sentence</button>
+        </div>
+      </div>
+
+      <div id="suggestionsBox" class="output-section hidden">
+        <div class="section-title">Top 3 Next-Word Predictions</div>
+        <div id="suggestionsList" class="suggestions-grid"></div>
+      </div>
+
+      <div id="resultBox" class="output-section hidden">
+        <div class="section-header">
+          <div class="section-title">Generated Quote</div>
+          <button id="copyBtn" class="copy-btn">Copy</button>
+        </div>
+        <p id="generatedText" class="generated-text"></p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      Built with TensorFlow/Keras, FastAPI & Vanilla JS • Trained on Quotes Dataset
+    </footer>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
